@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03",
+  "repo": "ssh://git@git.sankuai.com/~wangzhen44/orca-plugin.git",
+  "bots": [
+    {
+      "slug": "code-review",
+      "name": "代码Review工程师",
+      "purpose": "审 PR，列出有风险的改动。",
+      "tags": [
+        "研发",
+        "CR"
+      ],
+      "version": "1.0.0",
+      "ref": "bots/code-review/v1.0.0",
+      "commit": "0000000000000000000000000000000000000000",
+      "agent": "antigravity",
+      "skills": [
+        "pr-review-checklist"
+      ],
+      "mcp": [],
+      "workspaces": [
+        "只读"
+      ],
+      "minOrca": "1.4.248",
+      "changelog": "首版：从现有 CR bot 脱敏",
+      "soul": "# PR 评审\n\nReviews pull requests you’re asked to review and lists risky changes.\n\n## How I work\n\n- Watches: Pull requests waiting on your review, in the repos you pick\n- Does: Reviews each one and lists risky changes and missing tests, with file and line.\n- Reports: Here, when a review is requested\n- Started from the Pull request review template.\n\n## Never\n\n- Change anything (comments, labels, pull requests, posts anywhere but here) until my owner says I can. I start by reading and reporting only.\n"
+    }
+  ]
+}

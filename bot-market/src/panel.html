@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bot 市场</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --border: #e3e6ea;
+    --text: #1c2330;
+    --muted: #667085;
+    --accent: #2f6fed;
+    --accent-text: #ffffff;
+    --tag-bg: #eef2fb;
+    --tag-text: #2f5bb8;
+    --warn-bg: #fff4e5;
+    --warn-border: #f2c17d;
+    --warn-text: #8a5a00;
+    --ok-bg: #e9f7ef;
+    --ok-text: #1a7f4b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17191f;
+      --panel: #1f2229;
+      --border: #2c303a;
+      --text: #e7e9ee;
+      --muted: #9aa1ad;
+      --accent: #5b8cff;
+      --accent-text: #0c1220;
+      --tag-bg: #232b3d;
+      --tag-text: #9db8f5;
+      --warn-bg: #2b2416;
+      --warn-border: #6b5420;
+      --warn-text: #f0c674;
+      --ok-bg: #16271d;
+      --ok-text: #6fce95;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    padding: 12px;
+  }
+
+  h1 { font-size: 15px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+
+  .search {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+  }
+  .search:focus { border-color: var(--accent); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+  .tag {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .tag.active { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+
+  .list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .card-name { font-size: 14px; font-weight: 600; }
+  .card-version { font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .card-purpose { margin: 6px 0 8px; color: var(--text); }
+  .card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .pill {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+  }
+  .pill.workspace { background: var(--warn-bg); color: var(--warn-text); }
+
+  .card-actions { display: flex; gap: 8px; }
+  button {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+  button.primary:hover { filter: brightness(1.06); }
+
+  .detail {
+    margin-top: 12px;
+    border-top: 1px dashed var(--border);
+    padding-top: 10px;
+    display: none;
+  }
+  .detail.open { display: block; }
+  .detail h4 { margin: 12px 0 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .detail ul { margin: 4px 0; padding-left: 18px; }
+  .detail li { margin: 2px 0; }
+
+  .soul {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .soul summary {
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--muted);
+    user-select: none;
+  }
+  .soul pre {
+    margin: 0;
+    padding: 10px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    max-height: 300px;
+    overflow: auto;
+    border-top: 1px solid var(--border);
+  }
+
+  .warnline {
+    margin-top: 12px;
+    padding: 8px 10px;
+    border: 1px solid var(--warn-border);
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    border-radius: 8px;
+    font-size: 12px;
+  }
+
+  .meta-grid { font-size: 12px; color: var(--muted); }
+  .meta-grid code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+
+  .empty { padding: 24px 0; text-align: center; color: var(--muted); }
+  .loading { padding: 24px 0; text-align: center; color: var(--muted); }
+
+  .footer {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    background: var(--ok-bg);
+    color: var(--ok-text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 30;
+  }
+  .toast.show { opacity: 1; }
+
+  .modal-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 40;
+  }
+  .modal-mask.show { display: flex; }
+  .modal {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    width: calc(100% - 40px);
+    max-width: 460px;
+  }
+  .modal h3 { margin: 0 0 6px; font-size: 14px; }
+  .modal p { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
+  .modal textarea {
+    width: 100%;
+    height: 180px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 8px;
+    resize: vertical;
+  }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+
+  .offscreen {
+    position: fixed;
+    left: -9999px;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+  <h1>Bot 市场</h1>
+  <input id="search" class="search" type="search" placeholder="搜索名称 / 用途 / 标签…" autocomplete="off" />
+  <div id="tags" class="tags"></div>
+  <div id="list" class="list"><div class="loading">加载中…</div></div>
+  <div class="footer" id="footer"></div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <textarea id="copy-helper" class="offscreen" tabindex="-1" aria-hidden="true"></textarea>
+
+  <div id="manual-mask" class="modal-mask">
+    <div class="modal">
+      <h3>复制失败，请手动复制</h3>
+      <p>浏览器禁止自动写入剪贴板。文本已自动全选，请按 Ctrl/Cmd + C 复制：</p>
+      <textarea id="manual-text" readonly></textarea>
+      <div class="modal-actions">
+        <button id="manual-close" class="primary">关闭</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  var state = { data: null, query: '', tag: '全部', expanded: {} };
+
+  var searchEl = document.getElementById('search');
+  var tagsEl = document.getElementById('tags');
+  var listEl = document.getElementById('list');
+  var footerEl = document.getElementById('footer');
+  var toastEl = document.getElementById('toast');
+  var copyHelper = document.getElementById('copy-helper');
+  var manualMask = document.getElementById('manual-mask');
+  var manualText = document.getElementById('manual-text');
+
+  var toastTimer = null;
+
+  function buildInstallPrompt(bot, repo) {
+    return [
+      '【Orca Bot 安装】orca-bots/' + bot.slug + '@v' + bot.version,
+      '',
+      '请按顺序执行，每一步失败就停下并告诉我原因：',
+      '1. git clone --depth 1 --branch ' + bot.ref + ' \\',
+      '     ' + repo + ' /tmp/orca-bot-install',
+      '   cd /tmp/orca-bot-install && git rev-parse HEAD',
+      '   必须是 ' + bot.commit + '，不一致就停止。',
+      '2. 执行 orca bot create --offer --name "' + bot.name + '" \\',
+      '     --purpose "' + bot.purpose + '"',
+      '   然后停下，等我点卡片上的 Create 并回复「继续」。',
+      '3. 记录安装前的 ~/.orca/bots/*/bot.json 列表；等我确认后重新扫描，',
+      '   新增的那个目录就是新 bot（不要按名字猜目录名）。',
+      '4. 把 /tmp/orca-bot-install/bots/' + bot.slug + '/ 下的 SOUL.md、AGENTS.md',
+      '   覆盖进新目录；不要动 bot.json 的 id，不要创建或覆盖 MEMORY.md。',
+      '5. 按 skills.txt 装 skill；按 tools.json 用 orca bot tools add 配 MCP（只配地址，不填凭证）。',
+      '6. 在新目录写 .orca/install-meta.json：{"slug":"' + bot.slug + '","version":"' + bot.version + '","commit":"' + bot.commit + '","installedAt":"<ISO时间>"}',
+      '7. 汇报：新 bot 目录、装了什么、哪些 MCP 还要我登录、声明会碰哪些工作区。'
+    ].join('\n');
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+
+  function showManualModal(text) {
+    manualText.value = text;
+    manualMask.classList.add('show');
+    manualText.focus();
+    manualText.select();
+  }
+
+  function copyText(text) {
+    var chain = Promise.resolve();
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      chain = navigator.clipboard.writeText(text).then(function () {
+        showToast('已复制，粘给任意一个 bot');
+        return true;
+      }).catch(function () { return false; });
+    } else {
+      chain = Promise.resolve(false);
+    }
+    return chain.then(function (ok) {
+      if (ok) return true;
+      // 二级降级：隐藏 textarea + execCommand('copy')
+      copyHelper.value = text;
+      copyHelper.focus();
+      copyHelper.select();
+      var done = false;
+      try { done = document.execCommand('copy'); } catch (e) { done = false; }
+      copyHelper.value = '';
+      if (done) {
+        showToast('已复制，粘给任意一个 bot');
+        return true;
+      }
+      // 三级降级：自动全选，手动复制
+      showManualModal(text);
+      return false;
+    });
+  }
+
+  function makeCard(bot) {
+    var card = document.createElement('div');
+    card.className = 'card';
+
+    var head = document.createElement('div');
+    head.className = 'card-head';
+
+    var name = document.createElement('span');
+    name.className = 'card-name';
+    name.textContent = bot.name;
+
+    var version = document.createElement('span');
+    version.className = 'card-version';
+    version.textContent = 'v' + bot.version;
+
+    head.appendChild(name);
+    head.appendChild(version);
+    card.appendChild(head);
+
+    var purpose = document.createElement('div');
+    purpose.className = 'card-purpose';
+    purpose.textContent = bot.purpose;
+    card.appendChild(purpose);
+
+    var meta = document.createElement('div');
+    meta.className = 'card-meta';
+
+    var tagPills = (bot.tags || []).map(function (t) {
+      var p = document.createElement('span');
+      p.className = 'pill';
+      p.textContent = t;
+      return p;
+    });
+
+    var skillPill = document.createElement('span');
+    skillPill.className = 'pill';
+    skillPill.textContent = 'skills ' + (bot.skills || []).length;
+
+    var wsPill = document.createElement('span');
+    wsPill.className = 'pill workspace';
+    wsPill.textContent = '工作区：' + ((bot.workspaces && bot.workspaces.length) ? bot.workspaces.join('、') : '未声明');
+
+    tagPills.forEach(function (p) { meta.appendChild(p); });
+    meta.appendChild(skillPill);
+    meta.appendChild(wsPill);
+    card.appendChild(meta);
+
+    var actions = document.createElement('div');
+    actions.className = 'card-actions';
+
+    var detailBtn = document.createElement('button');
+    detailBtn.textContent = '详情';
+    detailBtn.addEventListener('click', function () {
+      var isOpen = detail.classList.contains('open');
+      detail.classList.toggle('open', !isOpen);
+      detailBtn.textContent = isOpen ? '详情' : '收起';
+    });
+
+    var copyBtn = document.createElement('button');
+    copyBtn.className = 'primary';
+    copyBtn.textContent = '复制安装';
+    copyBtn.addEventListener('click', function () {
+      copyText(buildInstallPrompt(bot, state.data.repo));
+    });
+
+    actions.appendChild(detailBtn);
+    actions.appendChild(copyBtn);
+    card.appendChild(actions);
+
+    var detail = document.createElement('div');
+    detail.className = 'detail';
+
+    // 提示文案（置顶）
+    var warn = document.createElement('div');
+    warn.className = 'warnline';
+    warn.textContent = '这个 bot 会读到你机器上的工作区，粘贴前先看一眼权限声明';
+    detail.appendChild(warn);
+
+    // 元信息
+    var metaGrid = document.createElement('div');
+    metaGrid.className = 'meta-grid';
+    var metaLines = [
+      ['agent', bot.agent || '—'],
+      ['minOrca', bot.minOrca || '—'],
+      ['ref', bot.ref || '—'],
+      ['commit', bot.commit || '—']
+    ];
+    metaLines.forEach(function (pair) {
+      var div = document.createElement('div');
+      var label = document.createElement('span');
+      label.textContent = pair[0] + ' ';
+      var code = document.createElement('code');
+      code.textContent = pair[1];
+      div.appendChild(label);
+      div.appendChild(code);
+      metaGrid.appendChild(div);
+    });
+    detail.appendChild(metaGrid);
+
+    // SOUL（只读、可折叠）
+    if (bot.soul) {
+      var soulH = document.createElement('h4');
+      soulH.textContent = 'SOUL';
+      detail.appendChild(soulH);
+
+      var soul = document.createElement('details');
+      soul.className = 'soul';
+      var summary = document.createElement('summary');
+      summary.textContent = 'SOUL 全文（点击展开 / 折叠）';
+      var pre = document.createElement('pre');
+      pre.textContent = bot.soul;
+      soul.appendChild(summary);
+      soul.appendChild(pre);
+      detail.appendChild(soul);
+    }
+
+    // skills
+    var skillsH = document.createElement('h4');
+    skillsH.textContent = 'Skills（' + (bot.skills || []).length + '）';
+    detail.appendChild(skillsH);
+    var skillsUl = document.createElement('ul');
+    if (bot.skills && bot.skills.length) {
+      bot.skills.forEach(function (s) {
+        var li = document.createElement('li');
+        li.textContent = s;
+        skillsUl.appendChild(li);
+      });
+    } else {
+      var li = document.createElement('li');
+      li.textContent = '无';
+      skillsUl.appendChild(li);
+    }
+    detail.appendChild(skillsUl);
+
+    // MCP
+    var mcpH = document.createElement('h4');
+    mcpH.textContent = 'MCP（' + (bot.mcp || []).length + '）';
+    detail.appendChild(mcpH);
+    var mcpUl = document.createElement('ul');
+    if (bot.mcp && bot.mcp.length) {
+      bot.mcp.forEach(function (m) {
+        var li = document.createElement('li');
+        li.textContent = m;
+        mcpUl.appendChild(li);
+      });
+    } else {
+      var mli = document.createElement('li');
+      mli.textContent = '无';
+      mcpUl.appendChild(mli);
+    }
+    detail.appendChild(mcpUl);
+
+    // workspaces
+    var wsH = document.createElement('h4');
+    wsH.textContent = '声明碰哪些工作区';
+    detail.appendChild(wsH);
+    var wsUl = document.createElement('ul');
+    if (bot.workspaces && bot.workspaces.length) {
+      bot.workspaces.forEach(function (w) {
+        var li = document.createElement('li');
+        li.textContent = w;
+        wsUl.appendChild(li);
+      });
+    } else {
+      var wli = document.createElement('li');
+      wli.textContent = '未声明';
+      wsUl.appendChild(wli);
+    }
+    detail.appendChild(wsUl);
+
+    // changelog
+    if (bot.changelog) {
+      var chH = document.createElement('h4');
+      chH.textContent = '更新记录';
+      detail.appendChild(chH);
+      var chP = document.createElement('div');
+      chP.textContent = bot.changelog;
+      detail.appendChild(chP);
+    }
+
+    card.appendChild(detail);
+    return card;
+  }
+
+  function matches(bot) {
+    var q = state.query.trim().toLowerCase();
+    if (q) {
+      var hay = [bot.name, bot.purpose, (bot.tags || []).join(' '), (bot.skills || []).join(' ')].join(' ').toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    if (state.tag !== '全部') {
+      if ((bot.tags || []).indexOf(state.tag) === -1) return false;
+    }
+    return true;
+  }
+
+  function render() {
+    var bots = (state.data && state.data.bots) || [];
+    var filtered = bots.filter(matches);
+
+    listEl.innerHTML = '';
+    if (!state.data) {
+      var loading = document.createElement('div');
+      loading.className = 'loading';
+      loading.textContent = '加载中…';
+      listEl.appendChild(loading);
+      return;
+    }
+    if (!filtered.length) {
+      var empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.textContent = '没有匹配的 bot，换个关键词或标签试试。';
+      listEl.appendChild(empty);
+      return;
+    }
+    filtered.forEach(function (bot) { listEl.appendChild(makeCard(bot)); });
+  }
+
+  function renderTags() {
+    var bots = (state.data && state.data.bots) || [];
+    var seen = {};
+    var tags = ['全部'];
+    bots.forEach(function (bot) {
+      (bot.tags || []).forEach(function (t) {
+        if (!seen[t]) { seen[t] = true; tags.push(t); }
+      });
+    });
+    tagsEl.innerHTML = '';
+    tags.forEach(function (t) {
+      var b = document.createElement('button');
+      b.className = 'tag' + (t === state.tag ? ' active' : '');
+      b.textContent = t;
+      b.addEventListener('click', function () {
+        state.tag = t;
+        renderTags();
+        render();
+      });
+      tagsEl.appendChild(b);
+    });
+  }
+
+  function renderFooter() {
+    if (!state.data) { footerEl.textContent = ''; return; }
+    footerEl.textContent = '市场数据 v' + state.data.version + ' · 更新于 ' + (state.data.updatedAt || '—');
+  }
+
+  function load() {
+    fetch('../bots/index.json')
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        state.data = data;
+        renderTags();
+        render();
+        renderFooter();
+      })
+      .catch(function (err) {
+        listEl.innerHTML = '';
+        var empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = '加载市场数据失败：' + err.message;
+        listEl.appendChild(empty);
+      });
+  }
+
+  searchEl.addEventListener('input', function () {
+    state.query = searchEl.value;
+    render();
+  });
+
+  document.getElementById('manual-close').addEventListener('click', function () {
+    manualMask.classList.remove('show');
+  });
+  manualMask.addEventListener('click', function (e) {
+    if (e.target === manualMask) manualMask.classList.remove('show');
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

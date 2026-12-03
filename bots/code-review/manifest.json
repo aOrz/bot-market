@@ -1,0 +1,16 @@
+{
+  "slug": "code-review",
+  "name": "Google PR 评审",
+  "purpose": "Reviews pull requests you’re asked to review and lists risky changes.",
+  "version": "1.0.0",
+  "agent": "antigravity",
+  "skills": [
+    "pr-review-checklist"
+  ],
+  "mcp": [],
+  "workspaces": [
+    "只读"
+  ],
+  "minOrca": "1.4.248",
+  "changelog": "首版：从现有 CR bot 脱敏"
+}
