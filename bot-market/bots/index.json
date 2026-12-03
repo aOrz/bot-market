@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-03",
-  "repo": "https://github.com/aOrz/orca-plugin.git",
+  "repo": "https://github.com/aOrz/bot-market.git",
   "bots": [
     {
       "slug": "code-review",
