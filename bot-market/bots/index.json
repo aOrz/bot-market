@@ -13,7 +13,7 @@
       ],
       "version": "1.0.0",
       "ref": "bots/code-review/v1.0.0",
-      "commit": "0000000000000000000000000000000000000000",
+      "commit": "d4cc62508406cf4d6aa31745aa29f2e11fd66e4c",
       "agent": "antigravity",
       "skills": [
         "pr-review-checklist"
