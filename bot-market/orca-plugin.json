@@ -2,8 +2,9 @@
   "manifestVersion": 2,
   "id": "bot-market",
   "name": "Bot 市场",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "在侧边栏浏览、筛选 Orca Bot 市场，一键复制可粘贴给任意 bot 的安装指引。",
+  "license": "MIT",
   "engines": {
     "orca": ">=1.4.246"
   },
