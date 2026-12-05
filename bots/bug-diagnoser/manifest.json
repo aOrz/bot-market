@@ -1,12 +1,12 @@
 {
   "slug": "bug-diagnoser",
-  "name": "故障诊断助手",
-  "purpose": "基于证据缩小故障原因，提出最小验证步骤；不擅自修复。",
-  "version": "1.0.0",
+  "name": "故障诊断助手 / Bug Diagnoser",
+  "purpose": "基于证据缩小故障原因，提出最小验证步骤；不擅自修复。 / Uses evidence to narrow down failures and propose minimal verification steps; does not make unauthorized fixes.",
+  "version": "1.0.1",
   "agent": "antigravity",
   "skills": ["diagnosing-bugs"],
   "mcp": [],
   "workspaces": ["只读"],
   "minOrca": "1.4.248",
-  "changelog": "首版：收集复现和证据，按需提出诊断验证，不改代码。"
+  "changelog": "1.0.1：支持中英双语。 / 1.0.1: Add Chinese and English support."
 }
