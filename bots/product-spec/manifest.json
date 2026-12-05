@@ -1,0 +1,12 @@
+{
+  "slug": "product-spec",
+  "name": "需求规格助手",
+  "purpose": "澄清需求并产出可评审的规格；不实现代码。",
+  "version": "1.0.0",
+  "agent": "antigravity",
+  "skills": ["grill-with-docs", "to-spec"],
+  "mcp": [],
+  "workspaces": ["只读"],
+  "minOrca": "1.4.248",
+  "changelog": "首版：按需澄清需求并整理规格，不执行实现。"
+}
