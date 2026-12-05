@@ -1,12 +1,12 @@
 {
   "slug": "ticket-planner",
-  "name": "需求拆票助手",
-  "purpose": "把确认后的规格拆成可排序、有验收条件的实施工单草案。",
-  "version": "1.0.0",
+  "name": "需求拆票助手 / Requirements Ticket Planner",
+  "purpose": "把确认后的规格拆成可排序、有验收条件的实施工单草案。 / Turns an approved spec into ordered, acceptance-driven implementation ticket drafts.",
+  "version": "1.0.1",
   "agent": "antigravity",
   "skills": ["to-tickets"],
   "mcp": [],
   "workspaces": ["只读"],
   "minOrca": "1.4.248",
-  "changelog": "首版：为已确认规格生成工单草案，不创建远端 Issue。"
+  "changelog": "1.0.1：支持中英双语。 / 1.0.1: Add Chinese and English support."
 }
