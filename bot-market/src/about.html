@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bot Market · 说明与设置</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--border:#e3e6ea;--text:#1c2330;--muted:#667085;--accent:#2f6fed;--warn:#fff4e5;--warntext:#8a5a00}
+@media(prefers-color-scheme:dark){:root{--bg:#17191f;--panel:#1f2229;--border:#2c303a;--text:#e7e9ee;--muted:#9aa1ad;--accent:#5b8cff;--warn:#2b2416;--warntext:#f0c674}}
+*{box-sizing:border-box}body{margin:0;padding:14px;background:var(--bg);color:var(--text);font:13px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}h1{font-size:16px;margin:0 0 12px}.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;margin:10px 0}h2{font-size:14px;margin:0 0 8px}h3{font-size:12px;margin:14px 0 4px}p{margin:5px 0;color:var(--muted)}ul,ol{padding-left:20px;margin:6px 0}li{margin:4px 0}button{border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);padding:8px 12px;cursor:pointer}button.primary{background:var(--accent);border-color:var(--accent);color:white}button:disabled{opacity:.5;cursor:not-allowed}.notice{background:var(--warn);color:var(--warntext);border:1px solid var(--border);border-radius:8px;padding:9px;margin:8px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#status{font-size:12px;color:var(--muted);white-space:pre-wrap;margin-top:8px}.en{display:none}body.is-en .zh{display:none}body.is-en .en{display:block}a{color:var(--accent)}input[type=file]{max-width:100%}
+</style>
+</head>
+<body>
+<h1>Bot Market · <span class="zh">说明与设置</span><span class="en">About & Settings</span></h1>
+<section class="card">
+<h2 class="zh">插件功能</h2><h2 class="en">What this plugin does</h2>
+<p class="zh">在 Orca 侧边栏发现和筛选社区 Bot，查看用途、Skills、MCP 与工作区声明，阅读 Bot 说明，并复制安装指引。市场同时维护脱敏 Bot 包和清单。</p>
+<p class="en">Discover and filter community bots in Orca; review their purpose, skills, MCPs and workspace declarations; inspect bot instructions; and copy an installation guide. The market maintains sanitized bot packages and an index.</p>
+<h3 class="zh">欢迎社区贡献</h3><h3 class="en">Community contributions are welcome</h3>
+<p class="zh">欢迎贡献新 Bot、修复、改进和文档。请 Fork 仓库、从 master 开分支、添加脱敏包并登记到市场清单，按 README 的 commit 锁定规则验证后向 master 提交 PR。</p>
+<p class="en">New bots, fixes, improvements and documentation are welcome. Fork the repository, branch from master, add a sanitized package and index entry, follow the README's commit-pinning steps, validate, then open a PR to master.</p>
+<ul class="zh"><li>Bot 包放在 <code>bots/&lt;slug&gt;/</code>，市场条目放在 <code>bot-market/bots/index.json</code>。</li><li>绝不提交 MEMORY、日志、本机配置、token、secret 或其他凭证；PR 说明用途、工作区和 MCP。</li></ul>
+<ul class="en"><li>Put packages under <code>bots/&lt;slug&gt;/</code> and entries in <code>bot-market/bots/index.json</code>.</li><li>Never commit memory, logs, local configuration, tokens, secrets or credentials; describe purpose, workspaces and MCPs in the PR.</li></ul>
+<p><a href="https://github.com/aOrz/bot-market/blob/master/README.md"><span class="zh">完整贡献指南 / README</span><span class="en">Full contribution guide / README</span></a></p>
+</section>
+<section class="card">
+<h2 class="zh">同步本地 Bot 到 GitHub</h2><h2 class="en">Sync a local bot and open a PR</h2>
+<p class="zh">选择一个已整理的 Bot 包目录（至少含 SOUL.md 和 manifest.json），生成仅含白名单文件的本地贡献包；检查并确认内容后，再前往 GitHub 创建分支、上传文件并提交 PR。</p>
+<p class="en">Choose a prepared bot package folder (must include SOUL.md and manifest.json) to create a local allow-listed bundle. Review it, then visit GitHub to create a branch, upload files and submit a PR.</p>
+<div class="notice zh">此版本不能从面板直接上传到 GitHub，也不能代为创建 PR：Orca sandboxed-ui 没有任意本地文件访问或 GitHub 写入授权接口。导出不是完整脱敏保证；请逐项检查后再发布。</div>
+<div class="notice en">This version cannot upload to GitHub or create a PR directly: Orca sandboxed-ui provides neither arbitrary local-file access nor an authorized GitHub write API. Export is not a complete sanitization guarantee; review every file before publishing.</div>
+<input id="folder" type="file" webkitdirectory directory multiple aria-label="选择 Bot 包目录 / Choose bot package folder">
+<div class="actions"><button id="export" class="primary" disabled><span class="zh">一键准备同步包</span><span class="en">Prepare sync bundle</span></button><button id="repo"><span class="zh">前往仓库 PR 页面</span><span class="en">Open repository PRs</span></button></div>
+<div id="status" role="status"></div>
+</section>
+<script>
+(function(){'use strict';
+var lang=(window.orca&&window.orca.locale)||navigator.language||'zh-CN';if(/^en(?:-|$)/i.test(lang))document.body.classList.add('is-en');
+var en=document.body.classList.contains('is-en'), input=document.getElementById('folder'), btn=document.getElementById('export'), status=document.getElementById('status'), chosen=[];
+var allow=/^(SOUL\.md|AGENTS\.md|manifest\.json|skills\.txt|tools\.json|skills\/[^/]+\/SKILL\.md)$/i;
+var blocked=/(^|\/)(MEMORY\.md|memory|logs?|\.orca|bot\.json|\.claude|\.agents|import|\.env(?:\.|$)|credentials?\.json|secrets?)(\/|$)/i;
+var secret=/(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|(?:token|secret|password|api[_-]?key)\s*[:=]\s*["'][^"']{8,}["'])/i;
+input.addEventListener('change',function(){chosen=Array.prototype.slice.call(input.files||[]).filter(function(f){var parts=(f.webkitRelativePath||f.name).split('/');var rel=parts.slice(1).join('/');return rel&&allow.test(rel)&&!blocked.test(rel)});btn.disabled=!chosen.length;status.textContent=chosen.length+(en?' allow-listed files selected.':' 个白名单文件已选。')});
+btn.addEventListener('click',async function(){btn.disabled=true;try{if(chosen.length>200)throw Error(en?'Too many files (limit 200).':'文件数量过多（上限 200）。');var files=[],names={},totalBytes=0;for(var i=0;i<chosen.length;i++){var f=chosen[i], rel=(f.webkitRelativePath||f.name).split('/').slice(1).join('/');if(names[rel])throw Error((en?'Duplicate path: ':'重复路径：')+rel);names[rel]=true;totalBytes+=f.size;if(totalBytes>5*1024*1024)throw Error(en?'Bundle exceeds 5 MiB.':'贡献包超过 5 MiB。');var text=await f.text();if(secret.test(text))throw Error((en?'Possible credential in ':'疑似凭证位于：')+rel+(en?'; no bundle was created.':'；未生成贡献包。'));files.push({path:rel,content:text})}if(!names['SOUL.md']||!names['manifest.json'])throw Error(en?'SOUL.md and manifest.json are required.':'必须同时包含 SOUL.md 和 manifest.json。');var data=JSON.stringify({format:'orca-bot-contribution-bundle/v1',warning:'Review all contents for private data and credentials. Export is local and is not uploaded.',files:files},null,2);if(window.orca&&window.orca.files&&window.orca.files.saveAs){await window.orca.files.saveAs({suggestedName:'bot-contribution-bundle.json',mimeType:'application/json',data:data})}else{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='bot-contribution-bundle.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}status.textContent=en?'Sync bundle prepared locally. Review it, then manually upload it to a new branch and open a PR; this plugin does not perform network writes.':'本地同步包已生成。请检查后手动上传到新分支并创建 PR；插件不会执行网络写入。'}catch(e){status.textContent=e.message||String(e)}finally{btn.disabled=false}});
+document.getElementById('repo').addEventListener('click',function(){var url='https://github.com/aOrz/bot-market/pulls';if(window.orca&&window.orca.shell&&window.orca.shell.openExternal)window.orca.shell.openExternal(url).catch(function(){}) ;else window.open(url,'_blank','noopener')})
+})();
+</script>
+</body></html>
