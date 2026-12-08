@@ -2,10 +2,33 @@
   "manifestVersion": 2,
   "id": "bot-market",
   "name": "Bot 市场",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "在侧边栏浏览、筛选 Orca Bot 市场，一键复制可粘贴给任意 bot 执行的安装指引。",
   "license": "MIT",
-  "engines": {"orca": ">=1.4.246"},
+  "engines": {
+    "orca": ">=1.4.246"
+  },
   "execution": "sandboxed-ui",
-  "contributes": {"panels": [{"id": "bot-market", "title": "Bot 市场", "icon": "bot", "entry": "src/panel.html", "ui": "html"},{"id":"about-settings","title":"说明与设置","icon":"settings","entry":"src/about.html","ui":"html"}]}
+  "contributes": {
+    "panels": [
+      {
+        "id": "bot-market",
+        "title": "Bot 市场",
+        "icon": "bot",
+        "entry": "src/panel.html",
+        "ui": "html"
+      },
+      {
+        "id": "about-settings",
+        "title": "说明与设置",
+        "icon": "settings",
+        "entry": "src/about.html",
+        "ui": "html"
+      }
+    ]
+  },
+  "cover": {
+    "path": "assets/market-cover.png",
+    "alt": "Abstract workflow illustration with Research, Draft and Review bots connected around a toolkit."
+  }
 }
