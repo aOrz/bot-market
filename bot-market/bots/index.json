@@ -120,7 +120,7 @@
       ],
       "version": "1.0.0",
       "ref": "bots/bot-author/v1.0.0",
-      "commit": "0000000000000000000000000000000000000000",
+      "commit": "7b3dd92af2c26d0a18b4e7928f5ce6c2636e6458",
       "agent": "antigravity",
       "skills": [
         "bot-craft"
@@ -145,7 +145,7 @@
       ],
       "version": "1.0.0",
       "ref": "bots/bot-packager/v1.0.0",
-      "commit": "0000000000000000000000000000000000000000",
+      "commit": "7b3dd92af2c26d0a18b4e7928f5ce6c2636e6458",
       "agent": "antigravity",
       "skills": [
         "pack-and-sanitize"
@@ -170,7 +170,7 @@
       ],
       "version": "1.0.0",
       "ref": "bots/market-contributor/v1.0.0",
-      "commit": "0000000000000000000000000000000000000000",
+      "commit": "7b3dd92af2c26d0a18b4e7928f5ce6c2636e6458",
       "agent": "antigravity",
       "skills": [
         "market-listing"
@@ -195,7 +195,7 @@
       ],
       "version": "1.0.0",
       "ref": "bots/dispatcher/v1.0.0",
-      "commit": "0000000000000000000000000000000000000000",
+      "commit": "7b3dd92af2c26d0a18b4e7928f5ce6c2636e6458",
       "agent": "antigravity",
       "skills": [
         "dispatch-playbook"
@@ -220,7 +220,7 @@
       ],
       "version": "1.0.0",
       "ref": "bots/item-manager/v1.0.0",
-      "commit": "0000000000000000000000000000000000000000",
+      "commit": "7b3dd92af2c26d0a18b4e7928f5ce6c2636e6458",
       "agent": "antigravity",
       "skills": [
         "item-lifecycle"
@@ -245,7 +245,7 @@
       ],
       "version": "1.0.0",
       "ref": "bots/automation-builder/v1.0.0",
-      "commit": "0000000000000000000000000000000000000000",
+      "commit": "7b3dd92af2c26d0a18b4e7928f5ce6c2636e6458",
       "agent": "antigravity",
       "skills": [
         "automation-recipes"
@@ -270,7 +270,7 @@
       ],
       "version": "1.0.0",
       "ref": "bots/security-review/v1.0.0",
-      "commit": "0000000000000000000000000000000000000000",
+      "commit": "7b3dd92af2c26d0a18b4e7928f5ce6c2636e6458",
       "agent": "antigravity",
       "skills": [
         "bot-security-audit"
@@ -295,7 +295,7 @@
       ],
       "version": "1.0.0",
       "ref": "bots/verifier/v1.0.0",
-      "commit": "0000000000000000000000000000000000000000",
+      "commit": "7b3dd92af2c26d0a18b4e7928f5ce6c2636e6458",
       "agent": "antigravity",
       "skills": [
         "verify-and-slim"
