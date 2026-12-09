@@ -233,6 +233,8 @@
   .settings-card ol,.settings-card ul { margin:6px 0; padding-left:20px; }
   .settings-card li { margin:4px 0; }
   .settings-nav { display:flex; gap:6px; }
+  .topbar-actions { display:flex; align-items:center; gap:6px; }
+  .back-btn { margin-bottom: 10px; }
   .settings-note { padding:9px 10px; border-radius:8px; background:var(--warn-bg); color:var(--warn-text); border:1px solid var(--warn-border); margin:8px 0; }
   .sync-status { color:var(--muted); font-size:12px; margin-top:8px; white-space:pre-wrap; }
   .sync-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
@@ -250,9 +252,9 @@
 </style>
 </head>
 <body>
-  <div class="topbar"><h1>Bot Market / Bot 市场</h1><div class="settings-nav"><button id="market-tab" class="primary">市场 / Market</button><button id="settings-tab">说明与设置 / About</button></div></div>
-  <section id="market-view" class="view active"><input id="search" class="search" type="search" placeholder="搜索名称 / 用途 / 标签…" autocomplete="off" /><div id="tags" class="tags"></div><div id="list" class="list"><div class="loading">加载中…</div></div><div class="footer" id="footer"></div></section>
-  <section id="settings-view" class="view"><div class="settings-card">
+  <div class="topbar"><h1><span class="lang-zh">Bot 市场</span><span class="lang-en">Bot Market</span></h1><div class="topbar-actions"><div class="settings-nav"><button id="market-tab" class="primary"><span class="lang-zh">市场</span><span class="lang-en">Market</span></button><button id="settings-tab"><span class="lang-zh">说明与设置</span><span class="lang-en">About</span></button></div><button id="lang-toggle">EN</button></div></div>
+  <section id="market-view" class="view active"><input id="search" class="search" type="search" autocomplete="off" /><div id="tags" class="tags"></div><div id="list" class="list"></div><div class="footer" id="footer"></div></section>
+  <section id="settings-view" class="view"><button id="back-to-market" class="back-btn"></button><div class="settings-card">
   <h2 class="lang-zh">关于 Bot Market</h2><h2 class="lang-en">About Bot Market</h2>
   <p class="lang-zh">在 Orca 侧边栏浏览社区 Bot，查看用途、权限声明、Skills 与更新记录，并复制可审阅的安装指引。本插件同时维护经过脱敏的 Bot 包与市场清单。</p><p class="lang-en">Browse community bots in Orca, review their purpose, declared access, skills and changelog, and copy an inspectable install guide. This repository maintains sanitized bot packages and the market index.</p>
   <h3 class="lang-zh">欢迎社区贡献</h3><h3 class="lang-en">Contributions welcome</h3>
@@ -268,11 +270,11 @@
 
   <div id="manual-mask" class="modal-mask">
     <div class="modal">
-      <h3>复制失败，请手动复制</h3>
-      <p>浏览器禁止自动写入剪贴板。文本已自动全选，请按 Ctrl/Cmd + C 复制：</p>
+      <h3><span class="lang-zh">复制失败，请手动复制</span><span class="lang-en">Copy failed — copy manually</span></h3>
+      <p><span class="lang-zh">浏览器禁止自动写入剪贴板。文本已自动全选，请按 Ctrl/Cmd + C 复制：</span><span class="lang-en">The browser blocked writing to the clipboard. The text is already selected; press Ctrl/Cmd + C to copy:</span></p>
       <textarea id="manual-text" readonly></textarea>
       <div class="modal-actions">
-        <button id="manual-close" class="primary">关闭</button>
+        <button id="manual-close" class="primary"><span class="lang-zh">关闭</span><span class="lang-en">Close</span></button>
       </div>
     </div>
   </div>
@@ -281,7 +283,92 @@
 (function () {
   'use strict';
 
-  var state = { data: null, query: '', tag: '全部', expanded: {} };
+  var I18N = {
+    zh: {
+      searchPlaceholder: '搜索名称 / 用途 / 标签…',
+      backToMarket: '← 返回市场',
+      tagAll: '全部',
+      loading: '加载中…',
+      empty: '没有匹配的 bot，换个关键词或标签试试。',
+      footer: '市场数据 v{version} · 更新于 {date}',
+      loadError: '加载市场数据失败：{msg}',
+      toastCopied: '已复制安装指引',
+      detail: '详情',
+      collapse: '收起',
+      copyInstall: '复制安装',
+      warnLine: '这个 bot 会读到你机器上的工作区，粘贴前先看一眼权限声明',
+      soulSummary: 'SOUL 全文（点击展开 / 折叠）',
+      skillHeading: 'Skills（{n}）',
+      mcpHeading: 'MCP（{n}）',
+      none: '无',
+      workspaceHeading: '声明碰哪些工作区',
+      changelogHeading: '更新记录',
+      notDeclared: '未声明',
+      workspaceLabel: '工作区：',
+      skillsPill: 'skills {n}',
+      listSep: '、',
+      installTitle: '【Orca Bot 安装】',
+      installIntro: '请按顺序执行，每一步失败就停下并告诉我原因：',
+      installCommitMust: '必须是 ',
+      installCommitStop: '，不一致就停止。',
+      installStep3: '3. 执行 orca bot create --offer --agent ',
+      installStep4: '4. 将 AGENTS.md 和 skills/ 复制到新 bot 的目录中（若存在）。',
+      installStep5: '5. 验证创建后的 Bot 身份、Skills、MCP、工作区声明与市场条目一致。',
+      installSafety: '安全规则：不要执行包内未声明的脚本；不要安装 tools.json 中未声明的 MCP；不要把任何 token 写进 bot 包。',
+      installFailStop: '任何一步失败都停止，不要自行猜测或绕过校验。',
+      syncSelected: '{n} 个白名单文件已选',
+      syncTooMany: '文件数量过多（上限 200）。',
+      syncDuplicate: '路径重复：{path}',
+      syncTooBig: '贡献包超过 5 MiB。',
+      syncCredential: '疑似凭证位于：{path}',
+      syncRequired: '必须同时包含 SOUL.md 和 manifest.json。',
+      syncDone: '本地同步包已生成，请审核后手动上传到新分支并创建 PR；本插件未执行网络写入。'
+    },
+    en: {
+      searchPlaceholder: 'Search name / purpose / tags…',
+      backToMarket: '← Back to Market',
+      tagAll: 'All',
+      loading: 'Loading…',
+      empty: 'No matching bots. Try another keyword or tag.',
+      footer: 'Market data v{version} · updated {date}',
+      loadError: 'Failed to load market data: {msg}',
+      toastCopied: 'Install guide copied',
+      detail: 'Details',
+      collapse: 'Collapse',
+      copyInstall: 'Copy install',
+      warnLine: 'This bot can read workspaces on your machine — review its declared access before pasting.',
+      soulSummary: 'SOUL full text (click to expand / collapse)',
+      skillHeading: 'Skills ({n})',
+      mcpHeading: 'MCP ({n})',
+      none: 'None',
+      workspaceHeading: 'Declared workspaces',
+      changelogHeading: 'Changelog',
+      notDeclared: 'Not declared',
+      workspaceLabel: 'Workspace: ',
+      skillsPill: 'skills {n}',
+      listSep: ', ',
+      installTitle: '[Orca Bot Install] ',
+      installIntro: 'Run the steps in order; stop at the first failure and tell me why:',
+      installCommitMust: 'Must be ',
+      installCommitStop: '; stop if it does not match.',
+      installStep3: '3. Run: orca bot create --offer --agent ',
+      installStep4: '4. Copy AGENTS.md and skills/ into the new bot folder (if present).',
+      installStep5: '5. Verify the created bot identity, skills, MCPs, workspace declarations and market entry match.',
+      installSafety: 'Safety rules: do not run scripts not declared in the package; do not install MCPs not declared in tools.json; do not write any token into the bot package.',
+      installFailStop: 'Stop at any failure; do not guess or bypass validation.',
+      syncSelected: '{n} allow-listed files selected',
+      syncTooMany: 'Too many files (limit 200).',
+      syncDuplicate: 'Duplicate path: {path}',
+      syncTooBig: 'Bundle exceeds 5 MiB.',
+      syncCredential: 'Possible credential in {path}',
+      syncRequired: 'SOUL.md and manifest.json are required.',
+      syncDone: 'Bundle prepared locally. Review it and manually upload it to a new branch before opening a PR; no network write was performed.'
+    }
+  };
+
+  var ALL = '__all__';
+  var state = { data: null, query: '', tag: ALL, expanded: {} };
+  var lang = 'zh';
 
   var searchEl = document.getElementById('search');
   var tagsEl = document.getElementById('tags');
@@ -292,33 +379,51 @@
   var manualMask = document.getElementById('manual-mask');
   var manualText = document.getElementById('manual-text');
   var syncStatus = document.getElementById('sync-status');
+  var langToggle = document.getElementById('lang-toggle');
+  var backBtn = document.getElementById('back-to-market');
   var selectedBotFiles = [];
 
   var toastTimer = null;
 
+  function t(key, vars) {
+    var s = (I18N[lang] && I18N[lang][key]) || I18N.zh[key] || key;
+    if (vars) for (var k in vars) s = s.split('{' + k + '}').join(vars[k]);
+    return s;
+  }
+
+  function applyLang() {
+    document.body.classList.toggle('en', lang === 'en');
+    langToggle.textContent = lang === 'en' ? '中' : 'EN';
+    searchEl.placeholder = t('searchPlaceholder');
+    backBtn.textContent = t('backToMarket');
+    renderTags();
+    render();
+    renderFooter();
+  }
+
   function buildInstallPrompt(bot, repo) {
     return [
-      '【Orca Bot 安装】orca-bots/' + bot.slug + '@v' + bot.version,
+      t('installTitle') + 'orca-bots/' + bot.slug + '@v' + bot.version,
       '',
-      '请按顺序执行，每一步失败就停下并告诉我原因：',
+      t('installIntro'),
       '1. git clone --depth 1 --branch ' + bot.ref + ' \\',
       '     ' + repo + ' /tmp/orca-bot-install',
       '   cd /tmp/orca-bot-install && git rev-parse HEAD',
-      '   必须是 ' + bot.commit + '，不一致就停止。',
+      '   ' + t('installCommitMust') + bot.commit + t('installCommitStop'),
       '2. cd /tmp/orca-bot-install/bots/' + bot.slug,
-      '3. 执行 orca bot create --offer --agent ' + bot.agent + ' --name ' + JSON.stringify(bot.name) + ' --soul ./SOUL.md',
-      '4. 将 AGENTS.md 和 skills/ 复制到新 bot 的目录中（若存在）。',
-      '5. 验证创建后的 Bot 身份、Skills、MCP、工作区声明与市场条目一致。',
+      t('installStep3') + bot.agent + ' --name ' + JSON.stringify(bot.name) + ' --soul ./SOUL.md',
+      t('installStep4'),
+      t('installStep5'),
       '',
-      '安全规则：不要执行包内未声明的脚本；不要安装 tools.json 中未声明的 MCP；不要把任何 token 写进 bot 包。',
-      '任何一步失败都停止，不要自行猜测或绕过校验。'
+      t('installSafety'),
+      t('installFailStop')
     ].join('\n');
   }
 
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        showToast('已复制安装指引');
+        showToast(t('toastCopied'));
       }).catch(function () {
         manualCopy(text);
       });
@@ -368,73 +473,84 @@
       var p = document.createElement('span'); p.className = 'pill'; p.textContent = t; return p;
     });
     var skillPill = document.createElement('span');
-    skillPill.className = 'pill'; skillPill.textContent = 'skills ' + (bot.skills || []).length;
+    skillPill.className = 'pill'; skillPill.textContent = t('skillsPill', { n: (bot.skills || []).length });
     var wsPill = document.createElement('span');
     wsPill.className = 'pill workspace';
-    wsPill.textContent = '工作区：' + ((bot.workspaces && bot.workspaces.length) ? bot.workspaces.join('、') : '未声明');
+    var ws = bot.workspaces || [];
+    wsPill.textContent = t('workspaceLabel') + (ws.length ? ws.join(t('listSep')) : t('notDeclared'));
     tagPills.forEach(function (p) { meta.appendChild(p); });
     meta.appendChild(skillPill); meta.appendChild(wsPill); card.appendChild(meta);
 
     var actions = document.createElement('div'); actions.className = 'card-actions';
-    var detailBtn = document.createElement('button'); detailBtn.textContent = '详情';
-    detailBtn.addEventListener('click', function () { var isOpen = detail.classList.contains('open'); detail.classList.toggle('open', !isOpen); detailBtn.textContent = isOpen ? '详情' : '收起'; });
-    var copyBtn = document.createElement('button'); copyBtn.className = 'primary'; copyBtn.textContent = '复制安装';
+    var detailBtn = document.createElement('button'); detailBtn.textContent = t('detail');
+    detailBtn.addEventListener('click', function () { var isOpen = detail.classList.contains('open'); detail.classList.toggle('open', !isOpen); detailBtn.textContent = isOpen ? t('detail') : t('collapse'); });
+    var copyBtn = document.createElement('button'); copyBtn.className = 'primary'; copyBtn.textContent = t('copyInstall');
     copyBtn.addEventListener('click', function () { copyText(buildInstallPrompt(bot, state.data.repo)); });
     actions.appendChild(detailBtn); actions.appendChild(copyBtn); card.appendChild(actions);
 
     var detail = document.createElement('div'); detail.className = 'detail';
-    var warn = document.createElement('div'); warn.className = 'warnline'; warn.textContent = '这个 bot 会读到你机器上的工作区，粘贴前先看一眼权限声明'; detail.appendChild(warn);
+    var warn = document.createElement('div'); warn.className = 'warnline'; warn.textContent = t('warnLine'); detail.appendChild(warn);
     var metaGrid = document.createElement('div'); metaGrid.className = 'meta-grid';
     [['agent', bot.agent || '—'], ['minOrca', bot.minOrca || '—'], ['ref', bot.ref || '—'], ['commit', bot.commit || '—']].forEach(function (pair) {
       var div = document.createElement('div'); var label = document.createElement('span'); label.textContent = pair[0] + ' ';
       var code = document.createElement('code'); code.textContent = pair[1]; div.appendChild(label); div.appendChild(code); metaGrid.appendChild(div);
     });
     detail.appendChild(metaGrid);
-    if (bot.soul) { var soulH = document.createElement('h4'); soulH.textContent = 'SOUL'; detail.appendChild(soulH); var soul = document.createElement('details'); soul.className = 'soul'; var summary = document.createElement('summary'); summary.textContent = 'SOUL 全文（点击展开 / 折叠）'; var pre = document.createElement('pre'); pre.textContent = bot.soul; soul.appendChild(summary); soul.appendChild(pre); detail.appendChild(soul); }
-    var skillsH = document.createElement('h4'); skillsH.textContent = 'Skills（' + (bot.skills || []).length + '）'; detail.appendChild(skillsH);
-    var skillsUl = document.createElement('ul'); if (bot.skills && bot.skills.length) bot.skills.forEach(function (s) { var li = document.createElement('li'); li.textContent = s; skillsUl.appendChild(li); }); else { var li = document.createElement('li'); li.textContent = '无'; skillsUl.appendChild(li); } detail.appendChild(skillsUl);
-    var mcpH = document.createElement('h4'); mcpH.textContent = 'MCP（' + (bot.mcp || []).length + '）'; detail.appendChild(mcpH);
-    var mcpUl = document.createElement('ul'); if (bot.mcp && bot.mcp.length) bot.mcp.forEach(function (m) { var li = document.createElement('li'); li.textContent = m; mcpUl.appendChild(li); }); else { var mli = document.createElement('li'); mli.textContent = '无'; mcpUl.appendChild(mli); } detail.appendChild(mcpUl);
-    var wsH = document.createElement('h4'); wsH.textContent = '声明碰哪些工作区'; detail.appendChild(wsH);
-    var wsUl = document.createElement('ul'); if (bot.workspaces && bot.workspaces.length) bot.workspaces.forEach(function (w) { var li = document.createElement('li'); li.textContent = w; wsUl.appendChild(li); }); else { var wli = document.createElement('li'); wli.textContent = '未声明'; wsUl.appendChild(wli); } detail.appendChild(wsUl);
-    if (bot.changelog) { var chH = document.createElement('h4'); chH.textContent = '更新记录'; detail.appendChild(chH); var chP = document.createElement('div'); chP.textContent = bot.changelog; detail.appendChild(chP); }
+    if (bot.soul) { var soulH = document.createElement('h4'); soulH.textContent = 'SOUL'; detail.appendChild(soulH); var soul = document.createElement('details'); soul.className = 'soul'; var summary = document.createElement('summary'); summary.textContent = t('soulSummary'); var pre = document.createElement('pre'); pre.textContent = bot.soul; soul.appendChild(summary); soul.appendChild(pre); detail.appendChild(soul); }
+    var skillsH = document.createElement('h4'); skillsH.textContent = t('skillHeading', { n: (bot.skills || []).length }); detail.appendChild(skillsH);
+    var skillsUl = document.createElement('ul'); if (bot.skills && bot.skills.length) bot.skills.forEach(function (s) { var li = document.createElement('li'); li.textContent = s; skillsUl.appendChild(li); }); else { var li = document.createElement('li'); li.textContent = t('none'); skillsUl.appendChild(li); } detail.appendChild(skillsUl);
+    var mcpH = document.createElement('h4'); mcpH.textContent = t('mcpHeading', { n: (bot.mcp || []).length }); detail.appendChild(mcpH);
+    var mcpUl = document.createElement('ul'); if (bot.mcp && bot.mcp.length) bot.mcp.forEach(function (m) { var li = document.createElement('li'); li.textContent = m; mcpUl.appendChild(li); }); else { var mli = document.createElement('li'); mli.textContent = t('none'); mcpUl.appendChild(mli); } detail.appendChild(mcpUl);
+    var wsH = document.createElement('h4'); wsH.textContent = t('workspaceHeading'); detail.appendChild(wsH);
+    var wsUl = document.createElement('ul'); if (bot.workspaces && bot.workspaces.length) bot.workspaces.forEach(function (w) { var li = document.createElement('li'); li.textContent = w; wsUl.appendChild(li); }); else { var wli = document.createElement('li'); wli.textContent = t('notDeclared'); wsUl.appendChild(wli); } detail.appendChild(wsUl);
+    if (bot.changelog) { var chH = document.createElement('h4'); chH.textContent = t('changelogHeading'); detail.appendChild(chH); var chP = document.createElement('div'); chP.textContent = bot.changelog; detail.appendChild(chP); }
     card.appendChild(detail); return card;
   }
 
   function matches(bot) {
     var q = state.query.trim().toLowerCase();
     if (q) { var hay = [bot.name, bot.purpose, (bot.tags || []).join(' '), (bot.skills || []).join(' ')].join(' ').toLowerCase(); if (hay.indexOf(q) === -1) return false; }
-    if (state.tag !== '全部' && (bot.tags || []).indexOf(state.tag) === -1) return false;
+    if (state.tag !== ALL && (bot.tags || []).indexOf(state.tag) === -1) return false;
     return true;
   }
   function render() {
     var bots = (state.data && state.data.bots) || [], filtered = bots.filter(matches); listEl.innerHTML = '';
-    if (!state.data) { var loading = document.createElement('div'); loading.className = 'loading'; loading.textContent = '加载中…'; listEl.appendChild(loading); return; }
-    if (!filtered.length) { var empty = document.createElement('div'); empty.className = 'empty'; empty.textContent = '没有匹配的 bot，换个关键词或标签试试。'; listEl.appendChild(empty); return; }
+    if (!state.data) { var loading = document.createElement('div'); loading.className = 'loading'; loading.textContent = t('loading'); listEl.appendChild(loading); return; }
+    if (!filtered.length) { var empty = document.createElement('div'); empty.className = 'empty'; empty.textContent = t('empty'); listEl.appendChild(empty); return; }
     filtered.forEach(function (bot) { listEl.appendChild(makeCard(bot)); });
   }
   function renderTags() {
-    var bots = (state.data && state.data.bots) || [], seen = {}, tags = ['全部'];
+    var bots = (state.data && state.data.bots) || [], seen = {}, tags = [ALL];
     bots.forEach(function (bot) { (bot.tags || []).forEach(function (t) { if (!seen[t]) { seen[t] = true; tags.push(t); } }); });
-    tagsEl.innerHTML = ''; tags.forEach(function (t) { var b = document.createElement('button'); b.className = 'tag' + (t === state.tag ? ' active' : ''); b.textContent = t; b.addEventListener('click', function () { state.tag = t; renderTags(); render(); }); tagsEl.appendChild(b); });
+    tagsEl.innerHTML = ''; tags.forEach(function (tag) { var b = document.createElement('button'); b.className = 'tag' + (tag === state.tag ? ' active' : ''); b.textContent = tag === ALL ? t('tagAll') : tag; b.addEventListener('click', function () { state.tag = tag; renderTags(); render(); }); tagsEl.appendChild(b); });
   }
-  function renderFooter() { if (!state.data) { footerEl.textContent = ''; return; } footerEl.textContent = '市场数据 v' + state.data.version + ' · 更新于 ' + (state.data.updatedAt || '—'); }
+  function renderFooter() { if (!state.data) { footerEl.textContent = ''; return; } footerEl.textContent = t('footer', { version: state.data.version, date: state.data.updatedAt || '—' }); }
   function load() {
-    fetch('../bots/index.json').then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); }).then(function (data) { state.data = data; renderTags(); render(); renderFooter(); }).catch(function (err) { listEl.innerHTML = ''; var empty = document.createElement('div'); empty.className = 'empty'; empty.textContent = '加载市场数据失败：' + err.message; listEl.appendChild(empty); });
+    fetch('../bots/index.json').then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); }).then(function (data) { state.data = data; renderTags(); render(); renderFooter(); }).catch(function (err) { listEl.innerHTML = ''; var empty = document.createElement('div'); empty.className = 'empty'; empty.textContent = t('loadError', { msg: err.message }); listEl.appendChild(empty); });
   }
   searchEl.addEventListener('input', function () { state.query = searchEl.value; render(); });
   document.getElementById('manual-close').addEventListener('click', function () { manualMask.classList.remove('show'); });
   manualMask.addEventListener('click', function (e) { if (e.target === manualMask) manualMask.classList.remove('show'); });
   document.getElementById('market-tab').addEventListener('click', function () { document.getElementById('market-view').classList.add('active'); document.getElementById('settings-view').classList.remove('active'); this.classList.add('primary'); document.getElementById('settings-tab').classList.remove('primary'); });
   document.getElementById('settings-tab').addEventListener('click', function () { document.getElementById('settings-view').classList.add('active'); document.getElementById('market-view').classList.remove('active'); this.classList.add('primary'); document.getElementById('market-tab').classList.remove('primary'); });
-  var locale = (window.orca && window.orca.locale) || navigator.language || 'zh-CN'; if (/^en(?:-|$)/i.test(locale)) document.body.classList.add('en');
+  document.getElementById('back-to-market').addEventListener('click', function () { document.getElementById('market-tab').click(); });
+  var stored = null;
+  try { stored = localStorage.getItem('bot-market-lang'); } catch (e) { stored = null; }
+  var locale = stored || (window.orca && window.orca.locale) || navigator.language || 'zh-CN';
+  lang = /^en(?:-|$)/i.test(locale) ? 'en' : 'zh';
+  langToggle.addEventListener('click', function () {
+    lang = lang === 'en' ? 'zh' : 'en';
+    try { localStorage.setItem('bot-market-lang', lang); } catch (e) {}
+    applyLang();
+  });
   var folderInput=document.getElementById('bot-folder'), exportButton=document.getElementById('export-bot');
   var allow=/^(SOUL\.md|AGENTS\.md|manifest\.json|skills\.txt|tools\.json|skills\/[^/]+\/SKILL\.md)$/i;
   var blocked=/(^|\/)(MEMORY\.md|memory|logs?|\.orca|bot\.json|\.claude|\.agents|import|\.env(?:\.|$)|credentials?\.json|secrets?)(\/|$)/i;
   var secret=/(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|(?:token|secret|password|api[_-]?key)\s*[:=]\s*["'][^"']{8,}["'])/i;
-  folderInput.addEventListener('change',function(){selectedBotFiles=Array.prototype.slice.call(folderInput.files||[]).filter(function(f){var rel=(f.webkitRelativePath||f.name).split('/').slice(1).join('/');return rel&&allow.test(rel)&&!blocked.test(rel)});exportButton.disabled=!selectedBotFiles.length;syncStatus.textContent=selectedBotFiles.length+' '+(document.body.classList.contains('en')?'allow-listed files selected':'个白名单文件已选')});
-  exportButton.addEventListener('click',async function(){exportButton.disabled=true;try{if(selectedBotFiles.length>200)throw Error(document.body.classList.contains('en')?'Too many files (limit 200).':'文件数量过多（上限 200）。');var files=[],names={},total=0;for(var i=0;i<selectedBotFiles.length;i++){var f=selectedBotFiles[i],path=(f.webkitRelativePath||f.name).split('/').slice(1).join('/');if(names[path])throw Error('Duplicate path: '+path);names[path]=true;total+=f.size;if(total>5*1024*1024)throw Error(document.body.classList.contains('en')?'Bundle exceeds 5 MiB.':'贡献包超过 5 MiB。');var content=await f.text();if(secret.test(content))throw Error((document.body.classList.contains('en')?'Possible credential in ':'疑似凭证位于：')+path);files.push({path:path,content:content})}if(!names['SOUL.md']||!names['manifest.json'])throw Error(document.body.classList.contains('en')?'SOUL.md and manifest.json are required.':'必须同时包含 SOUL.md 和 manifest.json。');var data=JSON.stringify({format:'orca-bot-contribution-bundle/v1',warning:'Review all contents. This is a local export and is not uploaded.',files:files},null,2);if(window.orca&&window.orca.files&&window.orca.files.saveAs){await window.orca.files.saveAs({suggestedName:'bot-contribution-bundle.json',mimeType:'application/json',data:data})}else{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='bot-contribution-bundle.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}syncStatus.textContent=document.body.classList.contains('en')?'Bundle prepared locally. Review it and manually upload it to a new branch before opening a PR; no network write was performed.':'本地同步包已生成，请审核后手动上传到新分支并创建 PR；本插件未执行网络写入。'}catch(e){syncStatus.textContent=e.message||String(e)}finally{exportButton.disabled=false}});
+  folderInput.addEventListener('change',function(){selectedBotFiles=Array.prototype.slice.call(folderInput.files||[]).filter(function(f){var rel=(f.webkitRelativePath||f.name).split('/').slice(1).join('/');return rel&&allow.test(rel)&&!blocked.test(rel)});exportButton.disabled=!selectedBotFiles.length;syncStatus.textContent=t('syncSelected',{n:selectedBotFiles.length})});
+  exportButton.addEventListener('click',async function(){exportButton.disabled=true;try{if(selectedBotFiles.length>200)throw Error(t('syncTooMany'));var files=[],names={},total=0;for(var i=0;i<selectedBotFiles.length;i++){var f=selectedBotFiles[i],path=(f.webkitRelativePath||f.name).split('/').slice(1).join('/');if(names[path])throw Error(t('syncDuplicate',{path:path}));names[path]=true;total+=f.size;if(total>5*1024*1024)throw Error(t('syncTooBig'));var content=await f.text();if(secret.test(content))throw Error(t('syncCredential',{path:path}));files.push({path:path,content:content})}if(!names['SOUL.md']||!names['manifest.json'])throw Error(t('syncRequired'));var data=JSON.stringify({format:'orca-bot-contribution-bundle/v1',warning:'Review all contents. This is a local export and is not uploaded.',files:files},null,2);if(window.orca&&window.orca.files&&window.orca.files.saveAs){await window.orca.files.saveAs({suggestedName:'bot-contribution-bundle.json',mimeType:'application/json',data:data})}else{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='bot-contribution-bundle.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}syncStatus.textContent=t('syncDone')}catch(e){syncStatus.textContent=e.message||String(e)}finally{exportButton.disabled=false}});
   document.getElementById('open-pr').addEventListener('click',function(){var url='https://github.com/aOrz/bot-market/pulls';if(window.orca&&window.orca.shell&&window.orca.shell.openExternal)window.orca.shell.openExternal(url).catch(function(){});else window.open(url,'_blank','noopener')});
+  applyLang();
   load();
 })();
 </script>

@@ -8,8 +8,7 @@ An Orca sidebar panel for browsing and installing bots. This repo hosts both the
 
 ```
 bot-market/               插件（sandboxed-ui + HTML 面板）
-  src/panel.html          Bot 市场 UI
-  src/about.html          双语说明与贡献同步入口
+  src/panel.html          Bot 市场 +「说明与设置」双视图（一个面板，顶栏 tab 与返回按钮切换）
   bots/index.json         市场清单（面板唯一数据源）
   scripts/pack-bot.sh     把本机 bot 脱敏成 bots/<slug>/
   README.md               安装 prompt 执行契约 + 安全边界
@@ -19,9 +18,9 @@ bots/                     bot 包仓库
 
 ## 插件说明与本地 Bot 同步 / About & local bot sync
 
-在插件的「说明与设置」面板中可查看双语功能介绍与贡献步骤，并从本地选择一个 Bot 包生成白名单贡献包。导出仅在本机进行；它不上传到 GitHub，也不自动创建 PR。Orca 当前公开的 `sandboxed-ui` API 没有任意本地目录读取或 GitHub 仓库写入接口，因此后续上传和 PR 创建需由贡献者检查导出内容后手动完成。请勿提交 MEMORY、日志、本机配置或凭证；导出前应逐项审阅所有文件。
+在插件的「说明与设置」视图中（与市场同一面板，顶栏 tab 与返回按钮切换）可查看双语功能介绍与贡献步骤，并从本地选择一个 Bot 包生成白名单贡献包。导出仅在本机进行；它不上传到 GitHub，也不自动创建 PR。Orca 当前公开的 `sandboxed-ui` API 没有任意本地目录读取或 GitHub 仓库写入接口，因此后续上传和 PR 创建需由贡献者检查导出内容后手动完成。请勿提交 MEMORY、日志、本机配置或凭证；导出前应逐项审阅所有文件。
 
-The plugin's About & Settings panel explains the market and contribution workflow in Chinese and English. It can prepare a local allow-listed bot bundle, but does not upload it or create a PR. Orca's documented `sandboxed-ui` API does not expose arbitrary local-folder access or GitHub repository writes, so contributors must review the export and manually upload it and open a PR. Never publish memory, logs, local configuration or credentials; review every exported file first.
+The plugin's About & Settings view (same panel as the market, switched by the top-bar tab and back button) explains the market and contribution workflow in Chinese and English. It can prepare a local allow-listed bot bundle, but does not upload it or create a PR. Orca's documented `sandboxed-ui` API does not expose arbitrary local-folder access or GitHub repository writes, so contributors must review the export and manually upload it and open a PR. Never publish memory, logs, local configuration or credentials; review every exported file first.
 
 ## 贡献指南 / Contributing
 

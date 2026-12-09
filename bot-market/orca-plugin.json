@@ -2,7 +2,8 @@
   "manifestVersion": 2,
   "id": "bot-market",
   "name": "Bot 市场",
-  "version": "1.0.5",
+  "version": "1.0.6",
+  "icon": "assets/icon.png",
   "description": "在侧边栏浏览、筛选 Orca Bot 市场，一键复制可粘贴给任意 bot 执行的安装指引。",
   "license": "MIT",
   "engines": {
@@ -16,13 +17,6 @@
         "title": "Bot 市场",
         "icon": "bot",
         "entry": "src/panel.html",
-        "ui": "html"
-      },
-      {
-        "id": "about-settings",
-        "title": "说明与设置",
-        "icon": "settings",
-        "entry": "src/about.html",
         "ui": "html"
       }
     ]
