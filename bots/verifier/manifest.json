@@ -1,0 +1,12 @@
+{
+  "slug": "verifier",
+  "name": "验伪瘦身 / Verifier & Slimmer",
+  "purpose": "把说法验伪、查重复派活/重复读、降本、对齐版本，并守通信协议；只报告与建议。 / Falsify claims, find duplicate dispatch/reads, cut cost, align versions and uphold the comms protocol; report and advise.",
+  "version": "1.0.0",
+  "agent": "antigravity",
+  "skills": ["verify-and-slim"],
+  "mcp": [],
+  "workspaces": ["只读"],
+  "minOrca": "1.4.248",
+  "changelog": "首版：验伪、瘦身、对齐版本与通信协议。 / First release: verify, slim, align versions and the comms protocol."
+}

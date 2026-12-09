@@ -1,0 +1,12 @@
+{
+  "slug": "bot-author",
+  "name": "Bot 作者 / Bot Author",
+  "purpose": "把一句话 brief 写成符合最佳实践的 SOUL、AGENTS 与 Skill 骨架；只产出文本，不装包。 / Turn a one-line brief into best-practice SOUL, AGENTS and a Skill skeleton; text only, no install.",
+  "version": "1.0.0",
+  "agent": "antigravity",
+  "skills": ["bot-craft"],
+  "mcp": [],
+  "workspaces": ["只读"],
+  "minOrca": "1.4.248",
+  "changelog": "首版：从 brief 生成 SOUL、AGENTS 与 Skill 骨架。 / First release: generate SOUL, AGENTS and a Skill skeleton from a brief."
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "item-manager",
+  "name": "事项管家 / Item Manager",
+  "purpose": "管理 Orca items 生命周期：needs-you/waiting/done、带版本校验、按决策组织。 / Manage Orca item lifecycle: needs-you/waiting/done, version-checked writes, organized around decisions.",
+  "version": "1.0.0",
+  "agent": "antigravity",
+  "skills": ["item-lifecycle"],
+  "mcp": [],
+  "workspaces": ["只读"],
+  "minOrca": "1.4.248",
+  "changelog": "首版：用 item 管理交付与决策状态。 / First release: manage deliverable and decision states with items."
+}

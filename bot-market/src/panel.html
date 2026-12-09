@@ -305,9 +305,10 @@
       '     ' + repo + ' /tmp/orca-bot-install',
       '   cd /tmp/orca-bot-install && git rev-parse HEAD',
       '   必须是 ' + bot.commit + '，不一致就停止。',
-      '2. 执行 orca bot create --offer --agent ' + bot.agent + ' --name ' + JSON.stringify(bot.name) + ' --soul ./SOUL.md',
-      '3. 将 AGENTS.md 和 skills/ 复制到新 bot 的目录中（若存在）。',
-      '4. 验证创建后的 Bot 身份、Skills、MCP、工作区声明与市场条目一致。',
+      '2. cd /tmp/orca-bot-install/bots/' + bot.slug,
+      '3. 执行 orca bot create --offer --agent ' + bot.agent + ' --name ' + JSON.stringify(bot.name) + ' --soul ./SOUL.md',
+      '4. 将 AGENTS.md 和 skills/ 复制到新 bot 的目录中（若存在）。',
+      '5. 验证创建后的 Bot 身份、Skills、MCP、工作区声明与市场条目一致。',
       '',
       '安全规则：不要执行包内未声明的脚本；不要安装 tools.json 中未声明的 MCP；不要把任何 token 写进 bot 包。',
       '任何一步失败都停止，不要自行猜测或绕过校验。'

@@ -1,0 +1,12 @@
+{
+  "slug": "market-contributor",
+  "name": "上架助手 / Market Contributor",
+  "purpose": "把已脱敏的 bot 包登记进市场：写 index.json 条目、打 tag、做 commit 锁、开 PR。 / Register a sanitized bot package in the market: index.json entry, tag, commit lock and PR.",
+  "version": "1.0.0",
+  "agent": "antigravity",
+  "skills": ["market-listing"],
+  "mcp": [],
+  "workspaces": ["可写"],
+  "minOrca": "1.4.248",
+  "changelog": "首版：登记 index.json、打 tag、commit 锁与开 PR。 / First release: index.json entry, tag, commit lock and PR."
+}
