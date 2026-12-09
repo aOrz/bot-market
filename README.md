@@ -125,6 +125,14 @@ PR against `master`, describing what the bot does, which workspaces it touches, 
 
 ---
 
+## 最佳实践 / Best Practices
+
+Orca bot 全生命周期的可执行准则合集（**123 条**，12 个分类）：[docs/best-practices.md](docs/best-practices.md)。
+
+An executable checklist for the whole Orca bot lifecycle (**123 entries** across 12 categories): [docs/best-practices.md](docs/best-practices.md).
+
+---
+
 ## 相关 / See also
 
 - 安装 prompt 执行契约与安全边界：[bot-market/README.md](bot-market/README.md)
