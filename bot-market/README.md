@@ -22,6 +22,7 @@
 ### 2. 原子性
 
 - 先 `git clone --depth 1 --branch <ref>` 到 `/tmp/orca-bot-install`。
+- clone 后 `cd /tmp/orca-bot-install/bots/<slug>`：SOUL、AGENTS 与 skills 都在包目录下，不在 clone 根。
 - 全部校验通过（commit 校验、minOrca 校验、文件齐全）**之后**才落盘到新 bot 目录。
 - 任何一步失败：清理 `/tmp/orca-bot-install`，汇报失败原因，不留半成品。
 

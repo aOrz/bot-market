@@ -1,0 +1,12 @@
+{
+  "slug": "automation-builder",
+  "name": "自动化编排 / Automation Builder",
+  "purpose": "把「以后/定时/当…时」落成 automation：once/wait、--on/--by、watch-pr，事件优先于轮询。 / Turn later/scheduled/when-X requests into automations: once/wait, --on/--by, watch-pr, events over polling.",
+  "version": "1.0.0",
+  "agent": "antigravity",
+  "skills": ["automation-recipes"],
+  "mcp": [],
+  "workspaces": ["只读"],
+  "minOrca": "1.4.248",
+  "changelog": "首版：把定时与事件触发落成 automation。 / First release: turn schedules and event triggers into automations."
+}

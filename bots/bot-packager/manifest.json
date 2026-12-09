@@ -1,0 +1,12 @@
+{
+  "slug": "bot-packager",
+  "name": "打包脱敏员 / Bot Packager",
+  "purpose": "把本机 bot 目录脱敏成可上架的市场包，守脱敏红线，绝不带凭证。 / Sanitize a local bot directory into a shippable market package, enforce red lines, and never ship credentials.",
+  "version": "1.0.0",
+  "agent": "antigravity",
+  "skills": ["pack-and-sanitize"],
+  "mcp": [],
+  "workspaces": ["可写"],
+  "minOrca": "1.4.248",
+  "changelog": "首版：用 pack-bot.sh 脱敏打包并守红线。 / First release: sanitize and pack with pack-bot.sh while enforcing red lines."
+}

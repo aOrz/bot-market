@@ -1,0 +1,12 @@
+{
+  "slug": "dispatcher",
+  "name": "调度员 / Dispatcher",
+  "purpose": "把任务拆给 worker：选对工作区、写清 spec、盯结果，避免重复派生。 / Split work across workers: pick the right workspace, write a tight spec, watch results, avoid duplicate spawns.",
+  "version": "1.0.0",
+  "agent": "antigravity",
+  "skills": ["dispatch-playbook"],
+  "mcp": [],
+  "workspaces": ["只读"],
+  "minOrca": "1.4.248",
+  "changelog": "首版：拆派 worker、写 spec、避免重复派生。 / First release: dispatch workers, write specs, avoid duplicate spawns."
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "security-review",
+  "name": "安全审查 / Bot Security Reviewer",
+  "purpose": "审计 bot 包与插件：权限 tier、凭证、脱敏、最小权限、sandboxed-ui 边界；只报告不改。 / Audit bot packages and plugins: permission tiers, credentials, sanitization, least privilege and sandboxed-ui boundaries; report only.",
+  "version": "1.0.0",
+  "agent": "antigravity",
+  "skills": ["bot-security-audit"],
+  "mcp": [],
+  "workspaces": ["只读"],
+  "minOrca": "1.4.248",
+  "changelog": "首版：审计权限、凭证与脱敏边界。 / First release: audit permissions, credentials and sanitization boundaries."
+}
