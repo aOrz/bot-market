@@ -368,7 +368,7 @@
 
   var ALL = '__all__';
   var state = { data: null, query: '', tag: ALL, expanded: {} };
-  var lang = 'zh';
+  var lang = 'en';
 
   var searchEl = document.getElementById('search');
   var tagsEl = document.getElementById('tags');
@@ -454,7 +454,7 @@
     head.className = 'card-head';
     var name = document.createElement('span');
     name.className = 'card-name';
-    name.textContent = bot.name;
+    name.textContent = lang === 'zh' ? (bot.nameZh || bot.name) : bot.name;
     var version = document.createElement('span');
     version.className = 'card-version';
     version.textContent = 'v' + bot.version;
@@ -464,7 +464,7 @@
 
     var purpose = document.createElement('div');
     purpose.className = 'card-purpose';
-    purpose.textContent = bot.purpose;
+    purpose.textContent = lang === 'zh' ? (bot.purposeZh || bot.purpose) : bot.purpose;
     card.appendChild(purpose);
 
     var meta = document.createElement('div');
@@ -509,7 +509,7 @@
 
   function matches(bot) {
     var q = state.query.trim().toLowerCase();
-    if (q) { var hay = [bot.name, bot.purpose, (bot.tags || []).join(' '), (bot.skills || []).join(' ')].join(' ').toLowerCase(); if (hay.indexOf(q) === -1) return false; }
+    if (q) { var hay = [bot.name, bot.nameZh, bot.purpose, bot.purposeZh, (bot.tags || []).join(' '), (bot.skills || []).join(' ')].join(' ').toLowerCase(); if (hay.indexOf(q) === -1) return false; }
     if (state.tag !== ALL && (bot.tags || []).indexOf(state.tag) === -1) return false;
     return true;
   }
@@ -536,8 +536,7 @@
   document.getElementById('back-to-market').addEventListener('click', function () { document.getElementById('market-tab').click(); });
   var stored = null;
   try { stored = localStorage.getItem('bot-market-lang'); } catch (e) { stored = null; }
-  var locale = stored || (window.orca && window.orca.locale) || navigator.language || 'zh-CN';
-  lang = /^en(?:-|$)/i.test(locale) ? 'en' : 'zh';
+  lang = stored === 'zh' ? 'zh' : 'en';
   langToggle.addEventListener('click', function () {
     lang = lang === 'en' ? 'zh' : 'en';
     try { localStorage.setItem('bot-market-lang', lang); } catch (e) {}

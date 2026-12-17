@@ -4,6 +4,7 @@
 
 - 插件入口：`src/panel.html`（HTML 面板，`execution: sandboxed-ui`，无 capabilities）。
 - 市场数据：`bots/index.json`（面板唯一数据源）。
+- 双语字段：`bots/index.json` 的 `name`/`purpose` 是英文，`nameZh`/`purposeZh` 是中文；面板默认英文、可切中文。
 - 打包脚本：`scripts/pack-bot.sh`（把本机 bot 目录脱敏成 `bots/<slug>/`）。
 
 ---
