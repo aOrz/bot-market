@@ -1,12 +1,14 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-18",
   "repo": "https://github.com/aOrz/bot-market.git",
   "bots": [
     {
       "slug": "code-review",
-      "name": "代码Review工程师",
-      "purpose": "审 PR，列出有风险的改动。",
+      "name": "Code Review Engineer",
+      "nameZh": "代码 Review 工程师",
+      "purpose": "Reviews pull requests and lists risky changes.",
+      "purposeZh": "审 PR，列出有风险的改动。",
       "tags": [
         "研发",
         "CR"
@@ -28,8 +30,10 @@
     },
     {
       "slug": "product-spec",
-      "name": "需求规格助手 / Requirements Spec Assistant",
-      "purpose": "澄清需求并产出可评审的规格；不实现代码。 / Clarifies requirements and produces reviewable specs; does not implement code.",
+      "name": "Requirements Spec Assistant",
+      "nameZh": "需求规格助手",
+      "purpose": "Clarifies requirements and produces reviewable specs; does not implement code.",
+      "purposeZh": "澄清需求并产出可评审的规格；不实现代码。",
       "tags": [
         "产品",
         "需求",
@@ -56,8 +60,10 @@
     },
     {
       "slug": "ticket-planner",
-      "name": "需求拆票助手 / Requirements Ticket Planner",
-      "purpose": "把确认后的规格拆成可排序、有验收条件的实施工单草案。 / Turns an approved spec into ordered, acceptance-driven implementation ticket drafts.",
+      "name": "Requirements Ticket Planner",
+      "nameZh": "需求拆票助手",
+      "purpose": "Turns an approved spec into ordered, acceptance-driven implementation ticket drafts.",
+      "purposeZh": "把确认后的规格拆成可排序、有验收条件的实施工单草案。",
       "tags": [
         "研发",
         "需求",
@@ -83,8 +89,10 @@
     },
     {
       "slug": "bug-diagnoser",
-      "name": "故障诊断助手 / Bug Diagnoser",
-      "purpose": "基于证据缩小故障原因，提出最小验证步骤；不擅自修复。 / Uses evidence to narrow down failures and propose minimal verification steps; does not make unauthorized fixes.",
+      "name": "Bug Diagnoser",
+      "nameZh": "故障诊断助手",
+      "purpose": "Uses evidence to narrow down failures and propose minimal verification steps; does not make unauthorized fixes.",
+      "purposeZh": "基于证据缩小故障原因，提出最小验证步骤；不擅自修复。",
       "tags": [
         "研发",
         "故障",
@@ -110,8 +118,10 @@
     },
     {
       "slug": "bot-author",
-      "name": "Bot 作者 / Bot Author",
-      "purpose": "把一句话 brief 写成符合最佳实践的 SOUL、AGENTS 与 Skill 骨架；只产出文本，不装包。 / Turn a one-line brief into best-practice SOUL, AGENTS and a Skill skeleton; text only, no install.",
+      "name": "Bot Author",
+      "nameZh": "Bot 作者",
+      "purpose": "Turn a one-line brief into best-practice SOUL, AGENTS and a Skill skeleton; text only, no install.",
+      "purposeZh": "把一句话 brief 写成符合最佳实践的 SOUL、AGENTS 与 Skill 骨架；只产出文本，不装包。",
       "tags": [
         "创作",
         "Bot 写作",
@@ -135,8 +145,10 @@
     },
     {
       "slug": "bot-packager",
-      "name": "打包脱敏员 / Bot Packager",
-      "purpose": "把本机 bot 目录脱敏成可上架的市场包，守脱敏红线，绝不带凭证。 / Sanitize a local bot directory into a shippable market package, enforce red lines, and never ship credentials.",
+      "name": "Bot Packager",
+      "nameZh": "打包脱敏员",
+      "purpose": "Sanitize a local bot directory into a shippable market package, enforce red lines, and never ship credentials.",
+      "purposeZh": "把本机 bot 目录脱敏成可上架的市场包，守脱敏红线，绝不带凭证。",
       "tags": [
         "打包",
         "脱敏",
@@ -160,8 +172,10 @@
     },
     {
       "slug": "market-contributor",
-      "name": "上架助手 / Market Contributor",
-      "purpose": "把已脱敏的 bot 包登记进市场：写 index.json 条目、打 tag、做 commit 锁、开 PR。 / Register a sanitized bot package in the market: index.json entry, tag, commit lock and PR.",
+      "name": "Market Contributor",
+      "nameZh": "上架助手",
+      "purpose": "Register a sanitized bot package in the market: index.json entry, tag, commit lock and PR.",
+      "purposeZh": "把已脱敏的 bot 包登记进市场：写 index.json 条目、打 tag、做 commit 锁、开 PR。",
       "tags": [
         "市场",
         "上架",
@@ -185,8 +199,10 @@
     },
     {
       "slug": "dispatcher",
-      "name": "调度员 / Dispatcher",
-      "purpose": "把任务拆给 worker：选对工作区、写清 spec、盯结果，避免重复派生。 / Split work across workers: pick the right workspace, write a tight spec, watch results, avoid duplicate spawns.",
+      "name": "Dispatcher",
+      "nameZh": "调度员",
+      "purpose": "Split work across workers: pick the right workspace, write a tight spec, watch results, avoid duplicate spawns.",
+      "purposeZh": "把任务拆给 worker：选对工作区、写清 spec、盯结果，避免重复派生。",
       "tags": [
         "编排",
         "派活",
@@ -210,8 +226,10 @@
     },
     {
       "slug": "item-manager",
-      "name": "事项管家 / Item Manager",
-      "purpose": "管理 Orca items 生命周期：needs-you/waiting/done、带版本校验、按决策组织。 / Manage Orca item lifecycle: needs-you/waiting/done, version-checked writes, organized around decisions.",
+      "name": "Item Manager",
+      "nameZh": "事项管家",
+      "purpose": "Manage Orca item lifecycle: needs-you/waiting/done, version-checked writes, organized around decisions.",
+      "purposeZh": "管理 Orca items 生命周期：needs-you/waiting/done、带版本校验、按决策组织。",
       "tags": [
         "事项",
         "状态",
@@ -235,8 +253,10 @@
     },
     {
       "slug": "automation-builder",
-      "name": "自动化编排 / Automation Builder",
-      "purpose": "把「以后/定时/当…时」落成 automation：once/wait、--on/--by、watch-pr，事件优先于轮询。 / Turn later/scheduled/when-X requests into automations: once/wait, --on/--by, watch-pr, events over polling.",
+      "name": "Automation Builder",
+      "nameZh": "自动化编排",
+      "purpose": "Turn later/scheduled/when-X requests into automations: once/wait, --on/--by, watch-pr, events over polling.",
+      "purposeZh": "把「以后/定时/当…时」落成 automation：once/wait、--on/--by、watch-pr，事件优先于轮询。",
       "tags": [
         "自动化",
         "定时",
@@ -260,8 +280,10 @@
     },
     {
       "slug": "security-review",
-      "name": "安全审查 / Bot Security Reviewer",
-      "purpose": "审计 bot 包与插件：权限 tier、凭证、脱敏、最小权限、sandboxed-ui 边界；只报告不改。 / Audit bot packages and plugins: permission tiers, credentials, sanitization, least privilege and sandboxed-ui boundaries; report only.",
+      "name": "Bot Security Reviewer",
+      "nameZh": "安全审查",
+      "purpose": "Audit bot packages and plugins: permission tiers, credentials, sanitization, least privilege and sandboxed-ui boundaries; report only.",
+      "purposeZh": "审计 bot 包与插件：权限 tier、凭证、脱敏、最小权限、sandboxed-ui 边界；只报告不改。",
       "tags": [
         "安全",
         "权限",
@@ -285,8 +307,10 @@
     },
     {
       "slug": "verifier",
-      "name": "验伪瘦身 / Verifier & Slimmer",
-      "purpose": "把说法验伪、查重复派活/重复读、降本、对齐版本，并守通信协议；只报告与建议。 / Falsify claims, find duplicate dispatch/reads, cut cost, align versions and uphold the comms protocol; report and advise.",
+      "name": "Verifier & Slimmer",
+      "nameZh": "验伪瘦身",
+      "purpose": "Falsify claims, find duplicate dispatch/reads, cut cost, align versions and uphold the comms protocol; report and advise.",
+      "purposeZh": "把说法验伪、查重复派活/重复读、降本、对齐版本，并守通信协议；只报告与建议。",
       "tags": [
         "验证",
         "降本",

@@ -56,6 +56,7 @@ Fork `aOrz/bot-market`，从 `master` 开一个分支。
 - `ref`：`bots/<slug>/v<version>`（tag 名）。
 - `commit`：写死的 git commit（见第 4 步）。
 - `soul`：SOUL 全文（面板详情展示用，必须和 `bots/<slug>/SOUL.md` 逐字节一致）。
+- `name`/`purpose`：英文；`nameZh`/`purposeZh`：中文（面板默认英文、可切中文）。
 
 #### 4. commit 锁定（防 tag 被移动）
 
@@ -104,6 +105,7 @@ Add one object to the `bots` array in `bot-market/bots/index.json`, with the man
 - `ref`: `bots/<slug>/v<version>` (the tag name).
 - `commit`: a locked git commit (see step 4).
 - `soul`: the full SOUL text (shown in the panel detail; must match `bots/<slug>/SOUL.md` byte-for-byte).
+- `name`/`purpose`: English; `nameZh`/`purposeZh`: Chinese (the panel defaults to English and can switch to Chinese).
 
 #### 4. Commit locking (against tag moving)
 
